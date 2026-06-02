@@ -74,8 +74,8 @@ def get_balance(wallet_name: str | None = None):
 
 
 
-@app.post("/wallet/{name}")
-def creat_wallet(wallet: CreateWalletRequests):
+@app.post("/wallets")
+def creat_wallet(wallet: CreateWalletRequest):
     # Проверяем не существует ли  уже такой кошелёк
     if wallet.name in BALANCE:
         raise HTTPException(
@@ -119,12 +119,7 @@ def add_expense(operation: OperationRequests):
             status_code=400,
             details=f"Wallet '{operation.wallet_name}' not found"
         )
-    # Проверяем что сумма положительная
-    if operation.amount <= 0:
-        raise HTTPException(
-            status_code=400,
-            detail="Amount must be positive"
-        )
+ 
     # Проверяем достаточно ли средств в кошельке
     if BALANCE[operation.wallet_name] < operation.amount:
         raise HTTPException(
